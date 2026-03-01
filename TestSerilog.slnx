@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AppSettingsConfig/AppSettingsConfig.csproj" />
+  <Project Path="ByCodeConfig/ByCodeConfig.csproj" />
+</Solution>
