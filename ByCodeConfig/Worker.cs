@@ -8,16 +8,12 @@ public class Worker(ILogger<Worker> logger, ActivitySource source) : BackgroundS
     {
         while (!stoppingToken.IsCancellationRequested)
         {
-            _ = source.StartActivity();
-            if (logger.IsEnabled(LogLevel.Information))
-            {
-                var model = new { value = Random.Shared.Next(), name = "Teste" };
-                logger.LogInformation("Data as value: {Model}", model);
-                logger.LogInformation("Data as object: {@Model}", model);
+            _ = source.StartActivity(nameof(Worker));
 
-                var ex = new InvalidCastException("Problem with cast", new AbandonedMutexException());
-                logger.LogError(ex, "Error:");
-            }
+            logger.LogInformation("Show");
+            logger.LogWarning("Show");
+            logger.LogError("Show");
+
             await Task.Delay(1000, stoppingToken);
         }
     }
